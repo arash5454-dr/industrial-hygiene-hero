@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial Hygiene Hero — MADANI Factory</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--navy:#101b35;--ink:#18243d;--muted:#69768c;--teal:#16b99a;--lime:#d4f477;--blue:#5276f2;--orange:#ffb15e;--paper:#f3f6fb;--line:#e5eaf2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}.app{max-width:1160px;margin:auto;padding:22px}
+button{font:inherit;cursor:pointer;border:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px;font:700 17px 'Space Grotesk'}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#baf3d8,#16b99a);display:grid;place-items:center;font-size:23px;color:#073e39;box-shadow:0 8px 18px #16b99a33}.brand small{display:block;font:700 9px 'DM Sans';letter-spacing:1.5px;color:var(--muted);margin-top:3px}.top-pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 14px;font-size:11px;font-weight:800;color:var(--muted)}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:36px 40px;min-height:255px;background:linear-gradient(115deg,#101b35,#1c3d65 62%,#177f79);color:#fff;box-shadow:0 18px 48px #142c4a20}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff22;border-radius:50%;right:5%;top:-205px;box-shadow:0 0 0 32px #ffffff09,0 0 0 65px #ffffff06}.hero-copy{position:relative;z-index:2;max-width:650px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--lime)}h1{font:700 clamp(32px,4.5vw,49px)/1.04 'Space Grotesk';letter-spacing:-1.8px;margin:13px 0}.hero p{max-width:570px;color:#d7e2ef;font-size:13px;line-height:1.7;margin-bottom:22px}.hero-art{position:absolute;right:7%;bottom:14px;font-size:130px;z-index:1;filter:drop-shadow(0 15px 10px #07132666)}.orb{position:absolute;right:10%;top:45px;width:145px;height:145px;border-radius:50%;background:linear-gradient(135deg,#d4f477,#37c9a7);opacity:.9}.spark{position:absolute;z-index:2;color:var(--lime);font-size:28px;right:27%;top:35px}
+.primary{background:var(--lime);color:#17332e;border-radius:13px;padding:13px 20px;font-size:12px;font-weight:800;box-shadow:0 8px 18px #d4f47730;transition:.2s}.primary:hover{transform:translateY(-2px)}.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:13px;margin:17px 0 27px}.stat{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);padding:15px 18px;border-radius:17px}.stat-icon{width:42px;height:42px;border-radius:13px;background:#e8faf4;display:grid;place-items:center;font-size:20px}.stat:nth-child(2) .stat-icon{background:#fff3e7}.stat:nth-child(3) .stat-icon{background:#edf0ff}.stat small{display:block;color:var(--muted);font-size:10px;font-weight:800;margin-bottom:4px}.stat strong{font:700 22px 'Space Grotesk'}
+.heading{display:flex;justify-content:space-between;align-items:end;margin:25px 0 13px}.heading h2{font:700 22px 'Space Grotesk';margin:0}.heading p{font-size:12px;color:var(--muted);margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.level{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;min-height:190px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}.level:hover{transform:translateY(-4px);box-shadow:0 16px 35px #20365316;border-color:#c6d7e5}.level.locked{opacity:.55;cursor:not-allowed}.level .ico{width:48px;height:48px;border-radius:15px;background:#e7f8f3;display:grid;place-items:center;font-size:24px}.level:nth-child(2) .ico{background:#fff1e2}.level:nth-child(3) .ico{background:#edf0ff}.level:nth-child(4) .ico{background:#f5edff}.level .num{position:absolute;right:16px;top:20px;color:#9aa4b3;font-size:10px;font-weight:800;letter-spacing:1px}.level h3{font:700 15px 'Space Grotesk';margin:14px 0 6px}.level p{font-size:11px;line-height:1.5;color:var(--muted);min-height:33px;margin:0 0 13px}.foot{display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:#7d899d}.tag{border-radius:20px;background:#eaf8f3;color:#13846d;padding:5px 8px}.tag.wait{background:#f0f2f6;color:#8993a4}.bar{height:5px;border-radius:5px;background:#edf0f5;margin-top:9px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--teal),#9be0bd)}
+.screen{display:none}.screen.active{display:block}.home.hide{display:none}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 30px #20365308}.gamebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.back{background:#eaf0f6;color:#53627a;border-radius:10px;padding:10px 13px;font-size:11px;font-weight:800}.label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#139b81}.title{font:700 27px 'Space Grotesk';margin:7px 0}.desc{font-size:13px;color:var(--muted);line-height:1.6}.scene{display:flex;gap:16px;align-items:center;border-radius:17px;padding:17px 20px;margin:18px 0;background:linear-gradient(110deg,#e9f8f3,#eef1ff)}.scene-icon{font-size:50px;min-width:64px;text-align:center}.scene strong{font-size:13px}.scene p{font-size:11px;line-height:1.55;color:#5d6b82;margin:5px 0 0}.qmeta{display:flex;justify-content:space-between;margin:20px 0 10px;font-size:10px;font-weight:800;color:var(--muted)}.question{font:700 19px/1.4 'Space Grotesk';margin:0 0 14px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px;color:#35435c;font-size:12px;line-height:1.45;font-weight:700;transition:.15s}.answer:hover{border-color:#79d6bf;background:#f7fffc}.letter{flex:0 0 23px;width:23px;height:23px;border-radius:8px;background:#eef2f7;display:grid;place-items:center;font-size:10px}.answer.good{border-color:#36b88e;background:#effbf6;color:#08755d}.answer.good .letter{background:#c9f1e2}.answer.bad{border-color:#ed9999;background:#fff4f4;color:#a33d45}.feedback{display:none;margin-top:13px;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.55}.feedback.show{display:block}.feedback.ok{background:#effbf6;color:#126e59}.feedback.no{background:#fff5ed;color:#895027}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:17px;gap:10px}.result{text-align:center;padding:35px 15px}.result .big{font-size:65px}.result h2{font:700 29px 'Space Grotesk';margin:8px}.result p{max-width:540px;margin:0 auto 18px;color:var(--muted);font-size:13px;line-height:1.6}.earned{display:inline-block;margin:5px;background:#f1f8e6;border:1px solid #dcebbd;color:#527022;border-radius:30px;padding:9px 13px;font-size:11px;font-weight:800}.fine{text-align:center;font-size:10px;color:#9aa4b3;margin:25px 0 8px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero-art{opacity:.5}.stats{grid-template-columns:1fr 1fr}.stat:first-child{grid-column:span 2}}
+@media(max-width:560px){.app{padding:13px}.hero{padding:28px 23px;min-height:270px}.hero-art{right:-22px;bottom:-10px;opacity:.3}.orb{right:2%;}.hero-copy{max-width:100%}.stats{gap:8px}.stat{padding:11px}.stat-icon{width:34px;height:34px}.stat strong{font-size:18px}.grid{gap:8px}.level{padding:13px;min-height:194px}.panel{padding:16px}.answers{grid-template-columns:1fr}.scene{padding:13px;gap:9px}.scene-icon{font-size:40px;min-width:48px}.title{font-size:23px}}
+
+.audio-toggle{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 13px;font-size:11px;font-weight:800;color:var(--ink)}
+.top-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.timer-wrap{margin:0 0 14px}
+.timer-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:11px;font-weight:800;color:var(--muted)}
+.timer-number{font:700 15px 'Space Grotesk';color:#13846d}
+.timer-track{height:9px;border-radius:20px;background:#edf0f5;overflow:hidden}
+.timer-fill{height:100%;width:100%;border-radius:20px;background:linear-gradient(90deg,#16b99a,#9be0bd);transition:width .25s linear,background .2s}
+.timer-fill.urgent{background:linear-gradient(90deg,#f59a75,#e34c55)}
+.timer-number.urgent{color:#d53f4b}
+.answer:disabled{cursor:default;opacity:.92}
+.reaction{font-size:25px;display:inline-block;margin-right:5px;vertical-align:middle}
+.feedback.ok{border:1px solid #bcebd9}
+.feedback.no{border:1px solid #f2c5c5}
+.confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.confetti-piece{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:confetti-fall 1.9s ease-in forwards}
+@keyframes confetti-fall{to{transform:translate3d(var(--drift),105vh,0) rotate(720deg);opacity:.1}}
+.result .big{animation:hero-pop .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hero-pop{0%{transform:scale(.35) rotate(-15deg);opacity:0}70%{transform:scale(1.15) rotate(5deg)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.confetti-piece,.result .big{animation:none}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">✚</div><div>INDUSTRIAL HYGIENE HERO<small>MADANI FACTORY • SAFETY TRAINING SIMULATOR</small></div></div><div class="top-controls"><button class="audio-toggle" id="musicToggle" onclick="toggleMusic()" aria-pressed="false">♫ MUSIC: OFF</button><div class="top-pill">MISSION: <b id="status">READY</b></div></div></header>
+<main id="home" class="home">
+<section class="hero"><div class="hero-copy"><div class="eyebrow">✦ YOUR SAFETY MISSION STARTS HERE</div><h1>Make the factory<br>a safer place.</h1><p>Become an Industrial Hygiene Officer. Investigate workplace hazards, protect workers and earn your place as a Safety Hero in the MADANI Factory.</p><button class="primary" onclick="start()">▶ &nbsp; START YOUR MISSION</button></div><div class="orb"></div><div class="spark">✦</div><div class="hero-art">🏭</div></section>
+<section class="stats"><div class="stat"><div class="stat-icon">🏆</div><div><small>HERO SCORE</small><strong id="score">0 pts</strong></div></div><div class="stat"><div class="stat-icon">🎖️</div><div><small>BADGES EARNED</small><strong id="badges">0 / 4</strong></div></div><div class="stat"><div class="stat-icon">🧭</div><div><small>MISSIONS CLEARED</small><strong id="cleared">0 / 4</strong></div></div></section>
+<div class="heading"><div><h2>Your missions</h2><p>Complete each mission to unlock the final factory challenge.</p></div><div class="top-pill">4 LEVELS</div></div><section class="grid" id="levels"></section><div class="fine">LEARN • IDENTIFY • CONTROL • PROTECT &nbsp; | &nbsp; Educational prototype</div>
+</main>
+<section id="game" class="screen"><div class="gamebar"><button class="back" onclick="home()">← BACK TO MISSIONS</button><div class="top-pill">SCORE: <b id="score2">0</b></div></div><div class="panel" id="panel"></div></section>
+</div>
+<script>
+const L=[
+{name:"Noise Detective",icon:"🔊",tag:"LEVEL 01 • PHYSICAL HAZARD",scene:"🏭",sceneTitle:"The production floor is getting loud!",sceneText:"Workers near the stamping machine need to raise their voices to communicate. Investigate the noise and recommend safer controls.",desc:"Investigate excessive workplace noise and choose actions that reduce workers' exposure.",badge:"Noise Detective",q:[
+["What should you do first to understand the noise risk?",["Guess the noise level based on how loud it sounds","Assess noise levels and consider how long workers are exposed","Tell workers to move farther away without checking"],1,"Noise exposure should be assessed using suitable measurements and by considering exposure duration. Do not rely on guesswork."],
+["Which option is an engineering control for noisy machinery?",["Provide earplugs only","Put up a warning poster","Install an acoustic enclosure around the noisy machine"],2,"An acoustic enclosure reduces noise at or near its source. Hearing protection is a supporting measure."],
+["What is a suitable additional measure when noise exposure remains high?",["Use suitable hearing protection and hearing conservation measures","Remove machine guards to reduce vibration","Let workers decide whether protection is needed"],0,"Suitable hearing protection, training and hearing conservation measures help protect workers when exposure cannot be adequately controlled by other means."]]},
+{name:"Chemical Investigator",icon:"🧪",tag:"LEVEL 02 • CHEMICAL HAZARD",scene:"🧴",sceneTitle:"An unidentified chemical has been found!",sceneText:"A container with no readable label is beside the cleaning station. A worker is about to use it. Stop unsafe handling and make sure the substance is identified.",desc:"Identify safe actions for unknown chemicals, Safety Data Sheets and exposure controls.",badge:"Chemical Investigator",q:[
+["You find a chemical container with no label. What should you do?",["Smell it to identify the chemical","Do not use it; isolate/report it and arrange proper identification and labelling","Mix a small amount with water to test it"],1,"Never guess the identity of an unknown chemical. Prevent use, report it and follow workplace procedures for identification and labelling."],
+["Where can workers find information about chemical hazards and safe handling?",["The Safety Data Sheet (SDS)","A coworker's guess","The colour of the container"],0,"The SDS provides information about hazards, safe handling, storage, first aid and emergency measures."],
+["Which control helps remove airborne chemical contaminants near their source?",["A general reminder sign only","Local exhaust ventilation","Opening a door occasionally"],1,"Local exhaust ventilation captures contaminants close to where they are generated and helps prevent them spreading into the work area."]]},
+{name:"Ergonomic Expert",icon:"🧍",tag:"LEVEL 03 • ERGONOMIC HAZARD",scene:"📦",sceneTitle:"The packing team is feeling the strain.",sceneText:"Workers repeatedly lift heavy boxes from floor level and twist to place them on a conveyor. Some report back and shoulder discomfort. Improve the task.",desc:"Spot awkward postures and repetitive manual handling, then select practical ergonomic controls.",badge:"Ergonomic Expert",q:[
+["Which part of this task is an ergonomic risk factor?",["Repeated lifting with twisting and bending","A clearly labelled emergency exit","A clean and dry floor"],0,"Repeated lifting, bending and twisting can increase the risk of musculoskeletal disorders."],
+["Which is the strongest practical improvement for frequent heavy lifting?",["Tell workers to be more careful","Use a mechanical lifting aid and redesign the work height","Ask workers to lift faster"],1,"Mechanical aids reduce physical demands. Redesigning storage and work height can also reduce bending and awkward postures."],
+["Which administrative measure can further help reduce ergonomic risk?",["Task variation, suitable work-rest arrangements and safe-work training","Increase the weight of each box","Remove adjustable workstations"],0,"Task variation and suitable work-rest arrangements can reduce prolonged repetitive loading. They should support, not replace, better task and workstation design."]]},
+{name:"Industrial Hygiene Master",icon:"🛡️",tag:"LEVEL 04 • FINAL CHALLENGE",scene:"🏅",sceneTitle:"The whole factory needs your expertise!",sceneText:"Review noise, chemical and ergonomic hazards across the factory. Apply the Hierarchy of Controls and check whether your solutions work.",desc:"Bring your knowledge together. Prioritise controls and check their effectiveness.",badge:"Industrial Hygiene Master",q:[
+["Which sequence best represents the Hierarchy of Controls from most to least effective?",["PPE → Administrative → Engineering → Substitution → Elimination","Elimination → Substitution → Engineering → Administrative → PPE","Administrative → PPE → Elimination → Engineering → Substitution"],1,"The preferred order is elimination, substitution, engineering controls, administrative controls and PPE."],
+["A safer chemical can replace a more hazardous one. Which control is this?",["Substitution","PPE","Warning sign"],0,"Substitution means replacing a hazardous material or process with a less hazardous alternative."],
+["After introducing a control measure, what should the employer do?",["Assume the problem is solved permanently","Check whether the control is effective and review it when needed","Stop recording hazards"],1,"Controls should be monitored and reviewed to confirm they work and remain suitable."]]}
+];
+let score=0,done=[],earned=[],level=0,qi=0,answered=false;
+let timeLeft=15,timerInterval=null,questionStartedAt=0;
+let audioCtx=null,musicOn=false,musicNodes=[],musicTimer=null;
+
+function getAudio(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return null;
+  if(!audioCtx)audioCtx=new AudioContextClass();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,duration,type="sine",volume=.11,delay=0,slideTo=null){
+  const ctx=getAudio();if(!ctx)return;
+  const play=()=>{
+    const now=ctx.currentTime+Math.max(0,delay),osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type=type;osc.frequency.setValueAtTime(Math.max(1,freq),now);
+    if(slideTo!==null)osc.frequency.exponentialRampToValueAtTime(Math.max(1,slideTo),now+duration);
+    gain.gain.setValueAtTime(.0001,now);
+    gain.gain.exponentialRampToValueAtTime(volume,now+.025);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.04);
+  };
+  if(ctx.state==="suspended")ctx.resume().then(play).catch(()=>{});else play();
+}
+function playCorrect(){tone(660,.16,"sine",.13);tone(880,.2,"sine",.12,.13);tone(1100,.28,"sine",.11,.28);tone(1320,.2,"triangle",.07,.48)}
+function playWrong(){
+  // Comic descending wobble, springy boing, then a cheerful recovery chime.
+  tone(520,.34,"sawtooth",.085,0,145);
+  tone(175,.22,"triangle",.13,.28,360);
+  tone(260,.16,"sine",.095,.56);
+  tone(392,.2,"sine",.10,.72);
+}
+function playTimeout(){tone(440,.14,"triangle",.09,0,330);tone(330,.2,"triangle",.09,.16,245);tone(523,.18,"sine",.07,.42)}
+function playFinish(){[523,659,784,1047,1318].forEach((n,i)=>tone(n,.38,"sine",.12,i*.13))}
+function startMusic(){
+  const ctx=getAudio();if(!ctx||musicOn)return;
+  // Resume directly from the Start Mission click to satisfy browser audio policies.
+  ctx.resume().then(()=>{
+    if(musicOn)return;
+    musicOn=true;
+    const button=document.getElementById("musicToggle");
+    if(button){button.textContent="♫ MUSIC: ON";button.setAttribute("aria-pressed","true")}
+    const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
+    const bass=[130.81,130.81,164.81,164.81,146.83,146.83,174.61,174.61];
+    let step=0;
+    const playBeat=()=>{
+      if(!musicOn||ctx.state!=="running")return;
+      const now=ctx.currentTime,m=ctx.createOscillator(),mg=ctx.createGain();
+      m.type="triangle";m.frequency.setValueAtTime(melody[step%melody.length],now);
+      mg.gain.setValueAtTime(.0001,now);mg.gain.linearRampToValueAtTime(.052,now+.025);mg.gain.exponentialRampToValueAtTime(.0001,now+.245);
+      m.connect(mg);mg.connect(ctx.destination);m.start(now);m.stop(now+.26);
+      if(step%2===0){
+        const b=ctx.createOscillator(),bg=ctx.createGain();b.type="sine";b.frequency.setValueAtTime(bass[(step/2)%bass.length],now);
+        bg.gain.setValueAtTime(.0001,now);bg.gain.linearRampToValueAtTime(.075,now+.025);bg.gain.exponentialRampToValueAtTime(.0001,now+.42);
+        b.connect(bg);bg.connect(ctx.destination);b.start(now);b.stop(now+.44);
+      }
+      step++;
+    };
+    playBeat();musicTimer=setInterval(playBeat,260);
+  }).catch(()=>{
+    const button=document.getElementById("musicToggle");
+    if(button)button.textContent="♫ CLICK TO ENABLE MUSIC";
+  });
+}
+function stopMusic(){
+  musicOn=false;if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+  const button=document.getElementById("musicToggle");
+  if(button){button.textContent="♫ MUSIC: OFF";button.setAttribute("aria-pressed","false")}
+}
+function toggleMusic(){if(musicOn)stopMusic();else startMusic()}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+function updateTimer(){
+  const fill=document.getElementById("timerFill"),number=document.getElementById("timerNumber");
+  if(!fill||!number)return;
+  fill.style.width=(timeLeft/15*100)+"%";
+  number.textContent=timeLeft+"s";
+  const urgent=timeLeft<=5;
+  fill.classList.toggle("urgent",urgent);number.classList.toggle("urgent",urgent);
+}
+function beginTimer(){
+  stopTimer();timeLeft=15;questionStartedAt=Date.now();updateTimer();
+  timerInterval=setInterval(()=>{
+    if(answered){stopTimer();return}
+    timeLeft=Math.max(0,timeLeft-1);updateTimer();
+    if(timeLeft===0){stopTimer();choose(-1,true)}
+  },1000);
+}
+function celebrate(big=false){
+  const layer=document.createElement("div");layer.className="confetti-layer";document.body.appendChild(layer);
+  const pieces=big?90:38;
+  for(let i=0;i<pieces;i++){
+    const p=document.createElement("i");p.className="confetti-piece";
+    p.style.left=Math.random()*100+"%";
+    p.style.background=["#16b99a","#d4f477","#5276f2","#ffb15e","#ed6b78","#9c7bea"][i%6];
+    p.style.setProperty("--drift",(Math.random()*220-110)+"px");
+    p.style.animationDelay=(Math.random()*.55)+"s";
+    p.style.transform="rotate("+Math.random()*180+"deg)";
+    layer.appendChild(p);
+  }
+  setTimeout(()=>layer.remove(),2700);
+}
+function stats(){document.getElementById('score').textContent=score+' pts';document.getElementById('badges').textContent=earned.length+' / 4';document.getElementById('cleared').textContent=done.length+' / 4';document.getElementById('score2').textContent=score}
+function cards(){let g=document.getElementById('levels');g.innerHTML='';L.forEach((x,i)=>{let unlocked=i===0||done.includes(i-1),complete=done.includes(i),d=document.createElement('div');d.className='level'+(!unlocked?' locked':'');d.innerHTML=`<div class="ico">${x.icon}</div><span class="num">0${i+1} / 04</span><h3>${x.name}</h3><p>${x.desc}</p><div class="foot"><span>${complete?'✓ COMPLETED':'3 QUESTIONS'}</span><span class="tag ${complete?'':'wait'}">${complete?'CLEARED':unlocked?'AVAILABLE':'LOCKED'}</span></div><div class="bar"><div class="fill" style="width:${complete?100:0}%"></div></div>`;if(unlocked)d.onclick=()=>{document.getElementById('home').classList.add('hide');document.getElementById('game').classList.add('active');open(i)};g.appendChild(d)});stats()}
+function start(){
+  getAudio();
+  startMusic(); // Begin the background soundtrack with the user's Start Mission gesture.
+  document.getElementById('home').classList.add('hide');
+  document.getElementById('game').classList.add('active');
+  open(0);
+}
+function home(){stopTimer();document.getElementById('game').classList.remove('active');document.getElementById('home').classList.remove('hide');document.getElementById('status').textContent='READY';cards()}
+function open(i){stopTimer();level=i;qi=0;document.getElementById('status').textContent='IN MISSION';question()}
+function question(){
+  stopTimer();answered=false;let x=L[level],q=x.q[qi];
+  document.getElementById('panel').innerHTML=`<div class="label">${x.tag}</div><h2 class="title">${x.name}</h2><p class="desc">${x.desc}</p><div class="scene"><div class="scene-icon">${x.scene}</div><div><strong>${x.sceneTitle}</strong><p>${x.sceneText}</p></div></div><div class="qmeta"><span>QUESTION ${qi+1} OF 3</span><span>+10 BASE POINTS • UP TO +5 SPEED BONUS</span></div><div class="timer-wrap"><div class="timer-line"><span>⏱ TIME LEFT</span><span class="timer-number" id="timerNumber">15s</span></div><div class="timer-track"><div class="timer-fill" id="timerFill"></div></div></div><h3 class="question">${q[0]}</h3><div class="answers">${q[1].map((a,j)=>`<button class="answer" onclick="choose(${j})"><span class="letter">${String.fromCharCode(65+j)}</span><span>${a}</span></button>`).join('')}</div><div id="feedback" class="feedback"></div><div class="actions"><div class="top-pill">⭐ ${score} POINTS</div><button id="next" class="primary" disabled onclick="next()">${qi===2?'FINISH LEVEL':'NEXT QUESTION →'}</button></div>`;
+  stats();beginTimer();
+}
+function choose(j,timedOut=false){
+  if(answered)return;answered=true;stopTimer();
+  let q=L[level].q[qi],ok=!timedOut&&j===q[2],bonus=0;
+  document.querySelectorAll('.answer').forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('good');else if(k===j)b.classList.add('bad')});
+  if(ok){
+    if(timeLeft>=10)bonus=5;else if(timeLeft>=5)bonus=3;
+    score+=10+bonus;playCorrect();celebrate(false);
+  }else{if(timedOut)playTimeout();else playWrong()}
+  let f=document.getElementById('feedback');
+  f.className='feedback show '+(ok?'ok':'no');
+  const reaction=ok?'🎉':'❌';
+  const heading=ok?`Correct! +${10+bonus} points${bonus?' (includes +'+bonus+' speed bonus)':''}`:timedOut?'Time is up! No points this time.':'Not quite — keep learning!';
+  f.innerHTML=`<span class="reaction">${reaction}</span><b>${heading}</b><br>${q[3]}`;
+  document.getElementById('next').disabled=false;stats();
+}
+function next(){if(qi<2){qi++;question()}else finish()}
+function finish(){
+  stopTimer();let x=L[level];if(!done.includes(level)){done.push(level);earned.push(x.badge);score+=10}
+  let all=done.length===4;
+  document.getElementById('panel').innerHTML=`<div class="result"><div class="big">${all?'🏆':'🎉'}</div><div class="label">${all?'ALL MISSIONS COMPLETE':'MISSION CLEARED'}</div><h2>${all?'You are an Industrial Hygiene Hero!':x.name+' completed!'}</h2><p>${all?'You investigated the factory hazards and demonstrated how to select safer controls. Keep applying these lessons and reviewing controls in real workplaces.':'Great work! You earned the '+x.badge+' badge. Get ready for the next mission.'}</p><div class="earned">🏅 ${x.badge}</div>${all?'<div class="earned">⭐ Factory Safety Champion</div>':''}<p style="margin-top:18px"><b>TOTAL SCORE: ${score} PTS</b></p><button class="primary" onclick="${all?'home()':'nextLevel()'}">${all?'VIEW YOUR FINAL RESULTS':'NEXT LEVEL →'}</button></div>`;
+  document.getElementById('status').textContent=all?'COMPLETED':'CLEARED';
+  stats();if(all){celebrate(true);playFinish();stopMusic()}else{celebrate(true);playFinish()}
+}
+function nextLevel(){
+  if(level< L.length-1){
+    open(level+1);
+  }else{
+    home();
+  }
+}
+cards();
+</script></body></html>
